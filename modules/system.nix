@@ -159,6 +159,13 @@
     dbus.implementation = "broker";
     irqbalance.enable = true;
 
+    udev.extraRules = ''
+      # Switch homebrew USB (GoldLeaf, nxlink, NXDT)
+      SUBSYSTEM=="usb", ATTR{idVendor}=="057e", ATTR{idProduct}=="3000", MODE="0666", TAG+="uaccess"
+      # SysDVR USB mode (presents as Android fastboot)
+      SUBSYSTEM=="usb", ATTR{idVendor}=="18d1", ATTR{idProduct}=="4ee0", MODE="0666", TAG+="uaccess"
+    '';
+
     openssh = {
       enable = true;
       settings.PermitRootLogin = "no";
