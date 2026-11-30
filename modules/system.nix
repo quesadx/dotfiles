@@ -48,10 +48,18 @@
   system.stateVersion = "26.11";
 
   # --- Memory ---
+  # 50% + zstd are the NixOS defaults; disk swap is the fallback (priority -1).
   zramSwap = {
     enable = true;
-    memoryPercent = 25;
-    algorithm = "lz4";
+    memoryPercent = 50;
+    algorithm = "zstd";
+  };
+
+  boot.kernel.sysctl = {
+    # Prefer compressing anonymous pages into zram over dropping page cache.
+    "vm.swappiness" = 100;
+    # zram does random 4K reads; multi-page readahead just burns CPU.
+    "vm.page-cluster" = 0;
   };
 
   # --- Hardware ---
@@ -188,7 +196,16 @@
 
   systemd = {
     services.NetworkManager-wait-online.enable = false;
-    oomd.enable = true;
+
+    # oomd only acts on slices explicitly marked for it (Fedora-style defaults).
+    oomd = {
+      enable = true;
+      enableRootSlice = true;
+      enableUserSlices = true;
+    };
+
+    # Last resort: swap > 90% also triggers a cgroup kill, not the kernel OOM killer.
+    slices."-".sliceConfig.ManagedOOMSwap = "kill";
   };
 
   # --- Fonts ---
