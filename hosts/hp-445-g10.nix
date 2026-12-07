@@ -27,21 +27,21 @@
   boot.kernelModules = [ "kvm-amd" ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-label/NIXOS";
-    fsType = "btrfs";
+    device = "/dev/disk/by-uuid/d822c6a3-3b6c-4045-aad3-bc5c5cf45784";
+    fsType = "ext4";
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-label/BOOT";
+    device = "/dev/disk/by-uuid/760A-F162";
     fsType = "vfat";
     options = [
-      "fmask=0022"
-      "dmask=0022"
+      "fmask=0077"
+      "dmask=0077"
     ];
   };
 
   swapDevices = [
-    { device = "/dev/disk/by-label/SWAP"; }
+    { device = "/dev/disk/by-uuid/7ec866fd-97f4-4233-ba0b-d9ea77086dc8"; }
   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
