@@ -58,7 +58,8 @@ bindsym $mod+space floating toggle
 bindsym $mod+Escape exec swaylock -f -c 1e1e2e
 
 bindsym $mod+semicolon splitv
-bindsym $mod+apostrophe splith
+# us-intl makes the apostrophe key produce dead_acute; bind its keycode.
+bindsym --to-code $mod+apostrophe splith
 bindsym $mod+s layout stacking
 bindsym $mod+t layout tabbed
 bindsym $mod+e layout toggle split

@@ -12,6 +12,10 @@
     enable = true;
     wrapperFeatures.gtk = true;
 
+    # The sway wrapper sets XDG_CURRENT_DESKTOP, but greetd's --cmd path
+    # bypasses the session file and leaves XDG_SESSION_TYPE unset.
+    extraSessionCommands = "export XDG_SESSION_TYPE=wayland";
+
     # Defaults minus pulseaudio; we use PipeWire.
     extraPackages = with pkgs; [
       brightnessctl
