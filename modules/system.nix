@@ -221,6 +221,7 @@
   # --- Fonts ---
   fonts.packages = with pkgs; [
     ibm-plex
+    nerd-fonts.symbols-only
     noto-fonts
     noto-fonts-cjk-sans
     noto-fonts-cjk-serif

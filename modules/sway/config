@@ -10,8 +10,8 @@ set $browser chromium
 
 font pango:IBM Plex Mono 10
 
-gaps inner 4
-gaps outer 2
+gaps inner 0
+gaps outer 0
 default_border pixel 1
 focus_follows_mouse yes
 floating_modifier $mod
@@ -28,7 +28,7 @@ input "type:touchpad" {
     dwt enabled
 }
 
-output * bg #1e1e2e solid_color
+output * bg ~/.config/sway/wallpaper.png fill #1e1e2e
 
 seat "*" xcursor_theme Adwaita 24
 

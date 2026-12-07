@@ -51,6 +51,7 @@
 
   home-manager.users.${shared.username} = {
     xdg.configFile."sway/config".source = ./sway/config;
+    xdg.configFile."sway/wallpaper.png".source = ./sway/wallpaper.png;
 
     services.mako.enable = true;
     services.polkit-gnome.enable = true;

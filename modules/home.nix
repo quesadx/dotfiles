@@ -64,6 +64,13 @@ in
 
   programs.starship.enable = true;
 
+  programs.foot = {
+    enable = true;
+    settings.main = {
+      font = "IBM Plex Mono:size=14, Symbols Nerd Font Mono:size=14";
+    };
+  };
+
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
