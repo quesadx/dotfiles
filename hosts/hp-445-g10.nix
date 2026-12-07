@@ -48,6 +48,7 @@
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
   # --- Laptop ---
+  console.keyMap = "la-latin1";
   hardware.bluetooth.powerOnBoot = true;
 
   services = {

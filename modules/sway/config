@@ -17,8 +17,7 @@ focus_follows_mouse yes
 floating_modifier $mod
 
 input "type:keyboard" {
-    xkb_layout us
-    xkb_variant intl
+    xkb_layout latam
     xkb_options caps:escape,compose:rwin
 }
 
@@ -32,9 +31,13 @@ output * bg ~/.config/sway/wallpaper.png fill #1e1e2e
 
 seat "*" xcursor_theme Adwaita 24
 
+exec nm-applet --indicator
+
 bar {
-    status_command while date +'%a %d %b %H:%M'; do sleep 10; done
+    status_command i3status-rs ~/.config/i3status-rust/config-default.toml
     position top
+    font pango:IBM Plex Mono, Font Awesome 7 Free, Font Awesome 7 Brands, DejaVu Sans 10
+    icon_theme Adwaita
     colors {
         background #1e1e2e
         statusline #cdd6f4
@@ -52,13 +55,15 @@ bindsym $mod+b exec $browser
 bindsym $mod+q kill
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+e exec swaymsg exit
+bindsym $mod+Shift+f exec thunar
+bindsym $mod+Shift+b exec blueman-manager
 
 bindsym $mod+f fullscreen
 bindsym $mod+space floating toggle
 bindsym $mod+Escape exec swaylock -f -c 1e1e2e
 
 bindsym $mod+semicolon splitv
-# us-intl makes the apostrophe key produce dead_acute; bind its keycode.
+# latam makes the apostrophe key produce dead_acute; bind its keycode.
 bindsym --to-code $mod+apostrophe splith
 bindsym $mod+s layout stacking
 bindsym $mod+t layout tabbed
