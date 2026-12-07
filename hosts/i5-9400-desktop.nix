@@ -53,6 +53,8 @@
     "nowatchdog"
     "split_lock_detect=off"
     "transparent_hugepage=madvise"
+    # EAC checks for this on the kernel cmdline, not just the sysctl value.
+    "sysctl.kernel.kexec_load_disabled=1"
   ];
 
   boot.kernel.sysctl."vm.max_map_count" = 2147483642;
@@ -64,11 +66,6 @@
 
   services.power-profiles-daemon.enable = true;
   programs.fuse.userAllowOther = true;
-
-  services.scx = {
-    enable = true;
-    scheduler = "scx_lavd";
-  };
 
   services.ananicy = {
     enable = true;
@@ -99,6 +96,20 @@
 
   services.lact.enable = true;
   programs.gamemode.enable = true;
+
+  # Separate boot entry on Fedora's signed kernel/shim for EAC v2.
+  # The normal generation stays on the zen kernel.
+  eacnix = {
+    enable = true;
+    mode = "specialisation";
+    boot.addToBootOrder = true;
+  };
+
+  # Match the known-good EAC cmdline; only the vendor kernel has signed modules.
+  specialisation.eac.configuration = {
+    boot.kernelParams = [ "module.sig_enforce=1" ];
+    security.lsm = lib.mkForce [ "landlock" "lockdown" "yama" "integrity" "bpf" ];
+  };
 
   # --- Remote streaming (disabled for now) ---
   services.sunshine.enable = false;

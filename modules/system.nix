@@ -76,9 +76,13 @@
     };
   };
 
+  # pkexec (used by EAC setup) rejects a SHELL that is not listed in /etc/shells.
+  programs.zsh.enable = true;
+
   # --- User ---
   users.users.${shared.username} = {
     isNormalUser = true;
+    shell = pkgs.zsh;
     description = shared.userDescription;
     extraGroups = [
       "networkmanager"
@@ -196,6 +200,12 @@
 
   systemd = {
     services.NetworkManager-wait-online.enable = false;
+
+    # EAC's Linux setup installs its service into these FHS paths.
+    tmpfiles.rules = [
+      "d /usr/lib/systemd/system 0755 root root -"
+      "d /usr/local/bin 0755 root root -"
+    ];
 
     # oomd only acts on slices explicitly marked for it (Fedora-style defaults).
     oomd = {

@@ -9,9 +9,14 @@
 
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
+
+    eacnix = {
+      url = "github:samos667/eacnix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, home-manager, nixos-hardware, ... }:
+  outputs = { nixpkgs, home-manager, nixos-hardware, eacnix, ... }:
     let
       shared = {
         username = "quesadx";
@@ -26,6 +31,7 @@
         specialArgs = { inherit shared nixos-hardware; host = name; };
         modules = [
           home-manager.nixosModules.home-manager
+          eacnix.nixosModules.default
           ./modules/system.nix
           hostModule
         ];

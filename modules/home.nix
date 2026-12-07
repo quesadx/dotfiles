@@ -41,7 +41,8 @@ in
     homeDirectory = "/home/${shared.username}";
     stateVersion = "26.05";
 
-    sessionVariables.SHELL = "${pkgs.zsh}/bin/zsh";
+    # Must match an /etc/shells entry exactly; pkexec rejects the store path.
+    sessionVariables.SHELL = "/run/current-system/sw/bin/zsh";
 
     packages = with pkgs; [
       fastfetch
