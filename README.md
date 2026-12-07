@@ -5,7 +5,7 @@ Minimal NixOS flake for three machines.
 | host | role | desktop |
 |---|---|---|
 | `i5-9400-desktop` | development + gaming | GNOME |
-| `hp-445-g10` | development | GNOME |
+| `hp-445-g10` | development | niri |
 | `thinkpad-x13-gen2` | headless server | none |
 
 ## Rebuild
@@ -24,7 +24,9 @@ sudo nixos-rebuild switch --flake ~/dotfiles#thinkpad-x13-gen2
 flake.nix              hosts and inputs
 modules/system.nix     shared NixOS configuration
 modules/home.nix       shared home-manager configuration
-modules/desktop.nix    desktop GUI, GNOME and user settings
+modules/desktop.nix    GNOME desktop
+modules/desktop-apps.nix shared GUI applications
+modules/niri.nix       niri desktop (greetd, foot, fuzzel, screenshots)
 modules/development.nix shared development toolchain
 hosts/<host>.nix       hardware and host-specific settings
 legacy/                old machines, desktops, configs and templates (not evaluated)

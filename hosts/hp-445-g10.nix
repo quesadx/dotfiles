@@ -7,7 +7,8 @@
 
 {
   imports = [
-    ../modules/desktop.nix
+    ../modules/desktop-apps.nix
+    ../modules/niri.nix
     ../modules/development.nix
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
