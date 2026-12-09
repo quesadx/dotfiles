@@ -47,6 +47,8 @@ in
     # Must match an /etc/shells entry exactly; pkexec rejects the store path.
     sessionVariables.SHELL = "/run/current-system/sw/bin/zsh";
 
+    sessionPath = [ "$HOME/.local/bin" ];
+
     packages = with pkgs; [
       fastfetch
       zoxide
