@@ -57,6 +57,7 @@ bindsym $mod+Shift+c reload
 bindsym $mod+Shift+e exec swaymsg exit
 bindsym $mod+Shift+f exec thunar
 bindsym $mod+Shift+b exec blueman-manager
+bindsym $mod+Shift+w exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center wifi
 
 bindsym $mod+f fullscreen
 bindsym $mod+space floating toggle
