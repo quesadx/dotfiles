@@ -14,9 +14,14 @@
       url = "github:samos667/eacnix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    delta = {
+      url = "github:zed-industries/delta-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, home-manager, nixos-hardware, eacnix, ... }:
+  outputs = { nixpkgs, home-manager, nixos-hardware, eacnix, delta, ... }:
     let
       shared = {
         username = "quesadx";
@@ -28,7 +33,11 @@
 
       mkHost = name: hostModule: nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        specialArgs = { inherit shared nixos-hardware; host = name; };
+        specialArgs = {
+          inherit shared nixos-hardware;
+          host = name;
+          delta = delta.packages.x86_64-linux.delta;
+        };
         modules = [
           home-manager.nixosModules.home-manager
           eacnix.nixosModules.default

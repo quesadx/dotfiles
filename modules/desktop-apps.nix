@@ -1,6 +1,7 @@
 {
   pkgs,
   shared,
+  delta,
   ...
 }:
 
@@ -11,10 +12,12 @@
     home.packages = with pkgs; [
       adwaita-icon-theme
       glib
+      gnome-control-center
       gtk3
       wl-clipboard
       xournalpp
       deskflow
+      delta
     ];
 
     programs.firefox = {
@@ -57,7 +60,11 @@
       userSettings = {
         auto_save = "on_focus_change";
         project_panel.flatten_directories = false;
-        theme.mode = "system";
+        theme = {
+          mode = "system";
+          light = "One Light";
+          dark = "One Dark";
+        };
       };
 
       extensions = [

@@ -15,6 +15,26 @@
         "type": "github"
       }
     },
+    "delta": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796681837,
+        "narHash": "sha256-hiqQPso2/JxdpQ/dfhJiUj/RncJ5IREXA1w3QcF4d9k=",
+        "owner": "zed-industries",
+        "repo": "delta-nix",
+        "rev": "6654b01abd6a461bef1901719d62bc546132004b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zed-industries",
+        "repo": "delta-nix",
+        "type": "github"
+      }
+    },
     "eacnix": {
       "inputs": {
         "lanzaboote": "lanzaboote",
@@ -121,6 +141,7 @@
     },
     "root": {
       "inputs": {
+        "delta": "delta",
         "eacnix": "eacnix",
         "home-manager": "home-manager",
         "nixos-hardware": "nixos-hardware",
