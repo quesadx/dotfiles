@@ -100,7 +100,7 @@
   # --- Packages ---
   environment.systemPackages = with pkgs; [
     btop
-    vim
+    helix
     wget
     curl
     jq
