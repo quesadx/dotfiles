@@ -98,6 +98,8 @@
   };
 
   # --- Packages ---
+  environment.localBinInPath = true;
+
   environment.systemPackages = with pkgs; [
     btop
     helix

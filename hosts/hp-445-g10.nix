@@ -54,6 +54,12 @@
   services = {
     fstrim.enable = true;
     libinput.enable = true;
+    logind.settings.Login = {
+      HandlePowerKey = "ignore"; # power button does nothing
+      # Closing the lid must not suspend background work.
+      HandleLidSwitch = "ignore";
+      HandleLidSwitchExternalPower = "ignore";
+    };
     power-profiles-daemon.enable = true;
   };
 }

@@ -28,8 +28,8 @@ let
     dcd = "docker compose down";
     dcdv = "docker compose down -v";
 
-    # Lock only: inhibitor dies with swaylock, so suspend (incl. lid) is blocked until unlock.
-    lock = "systemd-inhibit --what=sleep --why='background agents running' swaylock -c 1e1e2e";
+    # Lock only: inhibitor dies with swaylock, so suspend is blocked until unlock.
+    lock = "systemd-inhibit --what=sleep --why='background agents running' swaylock -f -c 1e1e2e";
 
     dotfiles = "cd ~/dotfiles";
     rebuild-test = "cd ~/dotfiles && sudo nixos-rebuild test --flake .#${host}";
@@ -47,8 +47,6 @@ in
     # Must match an /etc/shells entry exactly; pkexec rejects the store path.
     sessionVariables.SHELL = "/run/current-system/sw/bin/zsh";
 
-    sessionPath = [ "$HOME/.local/bin" ];
-
     packages = with pkgs; [
       fastfetch
       zoxide
@@ -61,6 +59,8 @@ in
       bottom
 
       opencode
+      opencode-desktop
+      claude-code
 
       podman
       docker-compose

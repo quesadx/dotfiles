@@ -27,6 +27,7 @@
         slurp
         swayidle
         swaylock
+        wdisplays
         wmenu
         xarchiver
       ];
